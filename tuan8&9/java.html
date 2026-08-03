@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bài Tập JavaScript Cơ Bản</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .khoi-bai-tap { border: 1px solid black; padding: 20px; margin-bottom: 20px; background-color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- BÀI 1: ĐỔI MÀU NỀN -->
+    <div class="khoi-bai-tap">
+        <h2>Bài 1. Đổi màu nền</h2>
+        <button onclick="doiMauNen('red')">Màu Đỏ</button>
+        <button onclick="doiMauNen('green')">Màu Xanh Lá</button>
+        <button onclick="doiMauNen('blue')">Màu Xanh Dương</button>
+    </div>
+
+    <!-- BÀI 2: ĐẾM KÝ TỰ VÀ TỪ -->
+    <div class="khoi-bai-tap">
+        <h2>Bài 2. Đếm ký tự và từ</h2>
+        <textarea id="oNhapText" rows="4" cols="40" oninput="demKytuVaTu()"></textarea>
+        <p>Số ký tự: <span id="soKyTu">0</span></p>
+        <p>Số từ: <span id="soTu">0</span></p>
+    </div>
+
+    <!-- BÀI 3: KIỂM TRA MẬT KHẨU -->
+    <div class="khoi-bai-tap">
+        <h2>Bài 3. Kiểm tra mật khẩu</h2>
+        <input type="text" id="oNhapMatKhau" placeholder="Nhập mật khẩu vào đây">
+        <button onclick="kiemTraMatKhau()">Kiểm tra</button>
+        <p id="ketQuaThongBao"></p>
+    </div>
+
+    <script>
+        // --- BÀI 1: ĐỔI MÀU NỀN ---
+        function doiMauNen(mau) {
+            document.body.style.backgroundColor = mau;
+        }
+
+        // --- BÀI 2: ĐẾM KÝ TỰ VÀ TỪ ---
+        function demKytuVaTu() {
+            // Lấy văn bản từ ô textarea bằng id
+            let doanVan = document.getElementById("oNhapText").value;
+            
+            // 1. Đếm số ký tự bằng thuộc tính .length
+            document.getElementById("soKyTu").innerText = doanVan.length;
+            
+            // 2. Đếm số từ
+            let textRutGon = doanVan.trim(); // Xóa khoảng trắng thừa ở đầu và cuối chuỗi
+            
+            if (textRutGon == "") {
+                document.getElementById("soTu").innerText = 0;
+            } else {
+                // Tách các từ dựa vào dấu cách " "
+                let danhSachTu = textRutGon.split(" ");
+                document.getElementById("soTu").innerText = danhSachTu.length;
+            }
+        }
+
+        // --- BÀI 3: KIỂM TRA MẬT KHẨU ---
+        function kiemTraMatKhau() {
+            // Lấy dữ liệu từ ô nhập mật khẩu bằng id
+            let matKhau = document.getElementById("oNhapMatKhau").value;
+            
+            // Kiểm tra điều kiện độ dài mật khẩu có lớn hơn hoặc bằng 8 không
+            if (matKhau.length >= 8) {
+                document.getElementById("ketQuaThongBao").innerText = "Mật khẩu đúng điều kiện.";
+                document.getElementById("ketQuaThongBao").style.color = "green";
+            } else {
+                document.getElementById("ketQuaThongBao").innerText = "Mật khẩu phải từ 8 ký tự trở lên.";
+                document.getElementById("ketQuaThongBao").style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
